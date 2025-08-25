@@ -1,0 +1,39 @@
+{
+  "name": "roobinium-nuxt-template",
+  "version": "1.0.0",
+  "description": "Modern Nuxt 4 starter template with Vite, SEO optimization and social sharing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "nuxt build",
+    "dev": "nuxt dev",
+    "generate": "nuxt generate",
+    "preview": "nuxt preview",
+    "postinstall": "nuxt prepare",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck"
+  },
+  "devDependencies": {
+    "@nuxt/devtools": "latest",
+    "@nuxt/eslint-config": "^0.2.0",
+    "@nuxtjs/eslint-module": "^3.1.0",
+    "@nuxtjs/tailwindcss": "^6.10.1",
+    "@types/node": "^20.10.0",
+    "eslint": "^8.55.0",
+    "nuxt": "^3.8.0",
+    "sass": "^1.90.0",
+    "typescript": "^5.3.0",
+    "vue-tsc": "^3.0.6"
+  },
+  "dependencies": {
+    "@nuxtjs/robots": "^4.1.11",
+    "@nuxtjs/sitemap": "^5.0.0",
+    "@pinia/nuxt": "^0.5.1",
+    "@tailwindcss/forms": "^0.5.10",
+    "@tailwindcss/typography": "^0.5.16",
+    "pinia": "^2.1.7",
+    "vue": "^3.3.8",
+    "vue-router": "^4.2.5"
+  }
+}

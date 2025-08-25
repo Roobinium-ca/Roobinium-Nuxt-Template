@@ -1,0 +1,165 @@
+// Form component styles
+@layer components {
+  .form-group {
+    @apply mb-4;
+    
+    label {
+      @apply block text-sm font-medium text-gray-700 mb-2;
+      
+      &.required::after {
+        content: '*';
+        @apply text-red-500 ml-1;
+      }
+    }
+    
+    .form-help {
+      @apply text-sm text-gray-500 mt-1;
+    }
+    
+    .form-error {
+      @apply text-sm text-red-600 mt-1;
+    }
+  }
+  
+  .input {
+    @apply block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm placeholder-gray-400 focus:outline-none focus:ring-primary-500 focus:border-primary-500 transition-colors duration-200;
+    
+    // Input sizes
+    &.input-sm {
+      @apply px-2 py-1 text-sm;
+    }
+    
+    &.input-lg {
+      @apply px-4 py-3 text-lg;
+    }
+    
+    // Input states
+    &.input-error {
+      @apply border-red-300 text-red-900 placeholder-red-300 focus:ring-red-500 focus:border-red-500;
+    }
+    
+    &.input-success {
+      @apply border-green-300 text-green-900 placeholder-green-300 focus:ring-green-500 focus:border-green-500;
+    }
+    
+    &.input-warning {
+      @apply border-yellow-300 text-yellow-900 placeholder-yellow-300 focus:ring-yellow-500 focus:border-yellow-500;
+    }
+    
+    // Input with icon
+    &.input-icon {
+      @apply pl-10;
+    }
+    
+    // Input with addon
+    &.input-addon {
+      @apply rounded-l-none;
+    }
+  }
+  
+  .textarea {
+    @extend .input;
+    @apply resize-y min-h-20;
+  }
+  
+  .select {
+    @extend .input;
+    @apply appearance-none bg-white;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='m6 8 4 4 4-4'/%3e%3c/svg%3e");
+    background-position: right 0.5rem center;
+    background-repeat: no-repeat;
+    background-size: 1.5em 1.5em;
+    padding-right: 2.5rem;
+  }
+  
+  .checkbox {
+    @apply h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300 rounded;
+  }
+  
+  .radio {
+    @apply h-4 w-4 text-primary-600 focus:ring-primary-500 border-gray-300;
+  }
+  
+  .switch {
+    @apply relative inline-flex h-6 w-11 items-center rounded-full transition-colors duration-200;
+    
+    &.switch-enabled {
+      @apply bg-primary-600;
+    }
+    
+    &.switch-disabled {
+      @apply bg-gray-200;
+    }
+    
+    .switch-thumb {
+      @apply inline-block h-4 w-4 transform rounded-full bg-white transition-transform duration-200;
+      
+      .switch-enabled & {
+        @apply translate-x-6;
+      }
+      
+      .switch-disabled & {
+        @apply translate-x-1;
+      }
+    }
+  }
+  
+  // Input group
+  .input-group {
+    @apply flex;
+    
+    .input-group-addon {
+      @apply inline-flex items-center px-3 py-2 border border-gray-300 bg-gray-50 text-gray-500 text-sm;
+      
+      &:first-child {
+        @apply rounded-l-md border-r-0;
+      }
+      
+      &:last-child {
+        @apply rounded-r-md border-l-0;
+      }
+    }
+    
+    .input {
+      @apply rounded-none;
+      
+      &:first-child {
+        @apply rounded-l-md;
+      }
+      
+      &:last-child {
+        @apply rounded-r-md;
+      }
+      
+      &:not(:first-child):not(:last-child) {
+        @apply border-l-0 border-r-0;
+      }
+    }
+  }
+  
+  // Form validation
+  .form-validated {
+    .input {
+      &.is-valid {
+        @apply border-green-300 focus:ring-green-500 focus:border-green-500;
+      }
+      
+      &.is-invalid {
+        @apply border-red-300 focus:ring-red-500 focus:border-red-500;
+      }
+    }
+  }
+  
+  // Form layout
+  .form-row {
+    @apply grid grid-cols-1 md:grid-cols-2 gap-4;
+  }
+  
+  .form-inline {
+    @apply flex flex-wrap items-center gap-4;
+    
+    .form-group {
+      @apply mb-0;
+    }
+  }
+}

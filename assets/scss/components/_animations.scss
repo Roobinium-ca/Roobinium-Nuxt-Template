@@ -1,0 +1,104 @@
+// Animation component styles
+@layer components {
+  // Fade animations
+  .fade-enter-active,
+  .fade-leave-active {
+    transition: opacity map-get($transitions, normal);
+  }
+  
+  .fade-enter-from,
+  .fade-leave-to {
+    opacity: 0;
+  }
+  
+  // Slide animations
+  .slide-enter-active,
+  .slide-leave-active {
+    transition: transform map-get($transitions, normal);
+  }
+  
+  .slide-enter-from {
+    transform: translateX(-100%);
+  }
+  
+  .slide-leave-to {
+    transform: translateX(100%);
+  }
+  
+  // Scale animations
+  .scale-enter-active,
+  .scale-leave-active {
+    transition: transform map-get($transitions, normal);
+  }
+  
+  .scale-enter-from,
+  .scale-leave-to {
+    transform: scale(0.9);
+  }
+  
+  // Bounce animations
+  .bounce-enter-active {
+    animation: bounce-in map-get($transitions, slow);
+  }
+  
+  .bounce-leave-active {
+    animation: bounce-in map-get($transitions, slow) reverse;
+  }
+  
+  // Loading spinner
+  .spinner {
+    @apply inline-block w-4 h-4 border-2 border-gray-300 border-t-primary-600 rounded-full animate-spin;
+  }
+  
+  // Pulse animation
+  .pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  // Shake animation
+  .shake {
+    animation: shake 0.5s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+  }
+  
+  // Wiggle animation
+  .wiggle {
+    animation: wiggle 1s ease-in-out infinite;
+  }
+  
+  // Hover animations
+  .hover-lift {
+    transition: transform map-get($transitions, normal);
+    
+    &:hover {
+      transform: translateY(-2px);
+    }
+  }
+  
+  .hover-scale {
+    transition: transform map-get($transitions, normal);
+    
+    &:hover {
+      transform: scale(1.05);
+    }
+  }
+  
+  .hover-rotate {
+    transition: transform map-get($transitions, normal);
+    
+    &:hover {
+      transform: rotate(5deg);
+    }
+  }
+  
+  // Stagger animations
+  .stagger-children > * {
+    animation: fadeInUp 0.6s ease-out forwards;
+    opacity: 0;
+    
+    @for $i from 1 through 10 {
+      &:nth-child(#{$i}) {
+        animation-delay: #{$i * 0.1}s;
+      }
+    }
+  }
+}

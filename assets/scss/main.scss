@@ -1,0 +1,17 @@
+// Import Tailwind CSS
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+// Import custom SCSS files
+@import 'base/variables';
+@import 'base/reset';
+@import 'base/typography';
+
+@import 'components/buttons';
+@import 'components/cards';
+@import 'components/forms';
+@import 'components/animations';
+
+@import 'utilities/helpers';
+@import 'utilities/animations';

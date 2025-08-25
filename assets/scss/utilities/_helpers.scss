@@ -1,0 +1,202 @@
+// Utility helper styles
+@layer utilities {
+  // Text utilities
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-600 to-primary-800 bg-clip-text text-transparent;
+  }
+  
+  .text-truncate {
+    @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  }
+  
+  .text-break {
+    word-break: break-word;
+    overflow-wrap: break-word;
+  }
+  
+  // Layout utilities
+  .container-fluid {
+    @apply w-full px-4 mx-auto;
+    max-width: 100%;
+  }
+  
+  .container-sm {
+    @apply w-full px-4 mx-auto;
+    max-width: 640px;
+  }
+  
+  .container-md {
+    @apply w-full px-4 mx-auto;
+    max-width: 768px;
+  }
+  
+  .container-lg {
+    @apply w-full px-4 mx-auto;
+    max-width: 1024px;
+  }
+  
+  .container-xl {
+    @apply w-full px-4 mx-auto;
+    max-width: 1280px;
+  }
+  
+  .container-2xl {
+    @apply w-full px-4 mx-auto;
+    max-width: 1536px;
+  }
+  
+  // Aspect ratio utilities
+  .aspect-square {
+    aspect-ratio: 1 / 1;
+  }
+  
+  .aspect-video {
+    aspect-ratio: 16 / 9;
+  }
+  
+  .aspect-photo {
+    aspect-ratio: 4 / 3;
+  }
+  
+  // Position utilities
+  .center-absolute {
+    @apply absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+  }
+  
+  .center-fixed {
+    @apply fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2;
+  }
+  
+  // Scroll utilities
+  .scroll-smooth {
+    scroll-behavior: smooth;
+  }
+  
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+  
+  // Focus utilities
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  .focus-ring-offset {
+    @apply focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2;
+  }
+  
+  // Selection utilities
+  .selection-primary {
+    &::selection {
+      @apply bg-primary-100 text-primary-900;
+    }
+    
+    &::-moz-selection {
+      @apply bg-primary-100 text-primary-900;
+    }
+  }
+  
+  // Resize utilities
+  .resize-none {
+    resize: none;
+  }
+  
+  .resize-y {
+    resize: vertical;
+  }
+  
+  .resize-x {
+    resize: horizontal;
+  }
+  
+  .resize {
+    resize: both;
+  }
+  
+  .resize-vertical {
+    resize: vertical;
+  }
+  
+  .resize-horizontal {
+    resize: horizontal;
+  }
+  
+  // Print utilities
+  .print-hidden {
+    @media print {
+      display: none !important;
+    }
+  }
+  
+  .print-only {
+    display: none;
+    
+    @media print {
+      display: block !important;
+    }
+  }
+  
+  // Screen reader utilities
+  .sr-only {
+    @apply absolute w-px h-px p-0 -m-px overflow-hidden whitespace-nowrap border-0;
+    clip: rect(0, 0, 0, 0);
+  }
+  
+  .sr-only-focusable {
+    @apply sr-only focus:static focus:p-0 focus:overflow-visible focus:whitespace-normal focus:h-auto focus:w-auto;
+  }
+  
+  // Responsive utilities
+  .responsive-text {
+    @apply text-sm sm:text-base md:text-lg lg:text-xl;
+  }
+  
+  .responsive-padding {
+    @apply p-4 sm:p-6 md:p-8 lg:p-10;
+  }
+  
+  .responsive-margin {
+    @apply m-4 sm:m-6 md:m-8 lg:m-10;
+  }
+  
+  // Grid utilities
+  .grid-auto-fit {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  
+  .grid-auto-fill {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+  }
+  
+  // Masonry layout
+  .masonry {
+    columns: 1;
+    column-gap: 1rem;
+    
+    @media (min-width: 640px) {
+      columns: 2;
+    }
+    
+    @media (min-width: 1024px) {
+      columns: 3;
+    }
+    
+    @media (min-width: 1280px) {
+      columns: 4;
+    }
+    
+    > * {
+      break-inside: avoid;
+      margin-bottom: 1rem;
+    }
+  }
+}
